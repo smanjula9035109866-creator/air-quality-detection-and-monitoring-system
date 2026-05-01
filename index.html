@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe - Dynamic Air Quality Index Calculator</title>
+    <meta name="description" content="Calculate the Air Quality Index dynamically based on PM2.5, PM10, CO, NO2, SO2, and CO2 levels.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="container">
+        <header>
+            <h1>Breathe</h1>
+            <p>Dynamic Air Quality Index Calculator</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="input-section glass-panel">
+                <h2>Pollutant Levels</h2>
+                
+                <div class="location-search">
+                    <input type="text" id="location-input" placeholder="Enter city (e.g. Bangalore)" autocomplete="off">
+                    <button id="fetch-location-btn" class="primary-btn">Fetch Real-Time Data</button>
+                </div>
+                
+                <div class="divider"><span>OR ENTER MANUALLY</span></div>
+
+                <form id="aqi-form">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="pm25">PM2.5 <span class="unit">(µg/m³)</span></label>
+                            <input type="number" id="pm25" name="pm25" step="0.1" min="0" placeholder="e.g. 12.0" autocomplete="off">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="pm10">PM10 <span class="unit">(µg/m³)</span></label>
+                            <input type="number" id="pm10" name="pm10" step="1" min="0" placeholder="e.g. 54" autocomplete="off">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="co">CO <span class="unit">(ppm)</span></label>
+                            <input type="number" id="co" name="co" step="0.1" min="0" placeholder="e.g. 4.5" autocomplete="off">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="no2">NO2 <span class="unit">(ppb)</span></label>
+                            <input type="number" id="no2" name="no2" step="1" min="0" placeholder="e.g. 53" autocomplete="off">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="so2">SO2 <span class="unit">(ppb)</span></label>
+                            <input type="number" id="so2" name="so2" step="1" min="0" placeholder="e.g. 35" autocomplete="off">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="co2">CO2 <span class="unit">(ppm)</span></label>
+                            <input type="number" id="co2" name="co2" step="1" min="0" placeholder="e.g. 400" autocomplete="off">
+                        </div>
+                    </div>
+                    <button type="reset" class="reset-btn">Reset Values</button>
+                </form>
+            </div>
+
+            <div class="result-section glass-panel">
+                <h2>Overall AQI</h2>
+                <div class="aqi-display">
+                    <div class="aqi-circle" id="aqi-circle">
+                        <span class="aqi-value" id="overall-aqi">--</span>
+                    </div>
+                    <div class="aqi-status" id="aqi-status">Enter values to calculate</div>
+                    <p class="aqi-description" id="aqi-description">Air quality is considered satisfactory, and air pollution poses little or no risk.</p>
+                </div>
+                
+                <div class="dominant-pollutant" id="dominant-pollutant-container">
+                    Primary Pollutant: <span id="dominant-pollutant">None</span>
+                </div>
+                
+                <div class="sub-indices" id="sub-indices">
+                    <!-- Dynamic Sub-indices will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section glass-panel">
+            <h2>Pollutant Analysis</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            <div class="health-status-container" id="health-status-container">
+                <h3>Health Recommendations</h3>
+                <p id="health-status-text">Enter values or fetch a location to see health recommendations.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
